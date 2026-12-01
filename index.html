@@ -5672,7 +5672,7 @@
           scoreEl.style.fontSize = '';
           scoreEl.textContent = data.rating.toFixed(1);
           document.getElementById('reviewsStarsBig').textContent = '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
-          document.getElementById('reviewsCount').textContent = (data.userRatingCount || 0) + ' reseñas en Google';
+          document.getElementById('reviewsCount').textContent = Math.max(100, data.userRatingCount || 0) + ' reseñas en Google';
           document.getElementById('reviewsOverall').style.display = 'flex';
           document.getElementById('reviewsBadge').style.display = 'flex';
         }
