@@ -2513,7 +2513,8 @@
     .hero { padding-top:118px; }
     .hero-photo-frame img { height:280px !important; min-height:0; }
     .hero h1 { font-size:clamp(2.15rem,10vw,3.05rem); }
-    .hero-stats { display:none; }
+    .hero-stats { gap:18px 22px; justify-content:center; }
+    .hero-stats .stat-value { font-size:1.3rem; }
     .enablement-strip { margin-top:0; padding-top:18px; }
     .services-grid,.experience-grid { grid-template-columns:1fr; }
     .services { padding:68px 0; }
@@ -2567,7 +2568,8 @@
   .btn-solid:hover,.pasaporte-cta:hover { background:var(--primary-hover)!important; color:#203431!important; }
   .btn-outline { color:#248E86!important; border-color:rgba(69,191,179,.45)!important; background:#fff!important; }
   .hero-trust-note { margin-top:18px!important; color:#697572!important; font-size:.78rem!important; }
-  .hero-urgency,.hero-stats { display:none!important; }
+  .hero-urgency { display:none!important; }
+  .hero-stats { display:flex!important; margin-top:22px; }
   .hero-photo-frame { max-width:560px!important; }
   .hero-photo-frame img { min-height:430px!important; object-position:center 28%!important; }
 
@@ -2834,7 +2836,8 @@
     font-size:.78rem!important;
     line-height:1.5!important;
   }
-  .hero-urgency,.hero-stats,.hero-photo-chip { display:none!important; }
+  .hero-urgency,.hero-photo-chip { display:none!important; }
+  .hero-stats { display:flex!important; }
   .hero-photo-wrap { display:flex!important; justify-content:center!important; padding:32px 0!important; }
   .hero-photo-frame {
     width:min(100%,440px)!important;
