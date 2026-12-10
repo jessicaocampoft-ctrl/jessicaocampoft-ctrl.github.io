@@ -3912,6 +3912,31 @@
     .hero-subtitle { margin-bottom:18px!important; color:#42534f!important; }
     .hero-trust-note { margin-top:12px!important; }
   }
+  /* Bonos de regalo navideños */
+  .gift-band { position:relative; z-index:4; padding:28px 0 40px; }
+  .gift-band-inner {
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+    padding:26px 32px; border-radius:20px;
+    background:linear-gradient(120deg,#1E6B60 0%,#56B2A6 100%);
+    box-shadow:0 14px 34px rgba(30,107,96,.18);
+  }
+  .gift-band-kicker { display:inline-block; margin-bottom:6px; color:#CFF3EE; font-size:.7rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  .gift-band h2 { margin:0 0 6px; color:#fff; font-family:'Cormorant Garamond', Georgia, serif; font-size:clamp(1.6rem,3vw,2.2rem); font-weight:600; line-height:1.1; }
+  .gift-band p { margin:0; color:rgba(255,255,255,.9); font-size:.95rem; }
+  .gift-band-btn {
+    flex-shrink:0; display:inline-flex; align-items:center; justify-content:center;
+    padding:13px 26px; border-radius:100px; background:#7ED9CF; color:#123F39;
+    font-weight:700; font-size:.92rem; text-decoration:none; white-space:nowrap;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .gift-band-btn:hover { background:#fff; transform:translateY(-1px); }
+  #bonos-regalo .gift-band-copy h2 { color:#fff!important; font-family:'Cormorant Garamond', Georgia, serif!important; }
+  #bonos-regalo .gift-band-copy p { color:rgba(255,255,255,.92)!important; }
+  #bonos-regalo .gift-band-btn { color:#123F39!important; }
+  @media (max-width:720px) {
+    .gift-band-inner { flex-direction:column; align-items:flex-start; padding:22px 20px; }
+    .gift-band-btn { width:100%; white-space:normal; text-align:center; }
+  }
 </style>
 
 </head>
@@ -3935,7 +3960,7 @@
         <li><a href="#experiencias">Masajes y bienestar</a></li>
         <li><a href="#equipo">Equipo</a></li>
         <li><a href="#agenda">Agenda</a></li>
-        <li><a href="https://wa.me/573136467945?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Cuid%C3%A1ndote%20Fisioterapia." target="_blank" rel="noopener" class="nav-cta" aria-label="Agenda por WhatsApp con Cuidándote Fisioterapia">Agenda por WhatsApp</a></li>
+        <li><a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener" class="nav-cta" aria-label="Agenda por WhatsApp con Cuidándote Fisioterapia">Agenda por WhatsApp</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Menú de navegación" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -3952,7 +3977,7 @@
           <h1>Recupera tu movimiento&nbsp;con <span class="hero-accent">atención fisioterapéutica personalizada.</span></h1>
           <p class="hero-subtitle">Realizamos valoración fisioterapéutica, rehabilitación funcional y ejercicio terapéutico, con atención en nuestra sede única de Santa Mónica, Dosquebradas, y a domicilio en Pereira y Dosquebradas.</p>
           <div class="hero-buttons">
-            <a href="https://wa.me/573136467945?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Cuid%C3%A1ndote%20Fisioterapia." target="_blank" rel="noopener" class="btn-solid btn-wa-hero" aria-label="Agenda por WhatsApp con Cuidándote Fisioterapia">
+            <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20agendar%20una%20valoracion" target="_blank" rel="noopener" class="btn-solid btn-wa-hero" aria-label="Agenda por WhatsApp con Cuidándote Fisioterapia">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.658 1.438 5.168L2 22l4.978-1.301A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2z"/></svg>
               <span>Agenda por WhatsApp</span>
             </a>
@@ -3995,6 +4020,29 @@
       </div>
     </div>
   </section>
+
+  <!-- BONOS DE REGALO NAVIDAD (se oculta sola después del 24-dic-2026, hora Colombia) -->
+  <section class="gift-band" id="bonos-regalo" aria-labelledby="giftBandTitle">
+    <div class="container">
+      <div class="gift-band-inner">
+        <div class="gift-band-copy">
+          <span class="gift-band-kicker">Navidad 2026</span>
+          <h2 id="giftBandTitle">Regala bienestar esta Navidad</h2>
+          <p>Bonos de regalo Cuidándote para descargas, masajes y bienestar</p>
+        </div>
+        <a href="https://wa.me/573136467945?text=Hola%2C%20quiero%20un%20bono%20de%20regalo%20Cuid%C3%A1ndote" target="_blank" rel="noopener" class="gift-band-btn" aria-label="Pedir un bono de regalo por WhatsApp">Quiero un bono de regalo</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      // Fin: 24 de diciembre de 2026, 23:59:59 hora de Colombia (UTC-5)
+      if (Date.now() > Date.UTC(2026, 11, 25, 4, 59, 59)) {
+        var el = document.getElementById('bonos-regalo');
+        if (el) el.remove();
+      }
+    })();
+  </script>
 
   <!-- CONFIANZA Y HABILITACIÓN -->
   <section class="enablement-strip" aria-label="Habilitación y modalidades de atención">
@@ -4075,9 +4123,9 @@
             <p>Atendemos personas con dolor, lesiones, limitaciones funcionales o necesidades relacionadas con el movimiento, en nuestra sede única de Santa Mónica, Dosquebradas, y a domicilio en Pereira y Dosquebradas.</p>
           </div>
           <div class="about-facts-v2 about-facts-team">
-            <div><strong>Atención profesional</strong><span>Acompañamiento humano y personalizado.</span></div>
-            <div><strong>Trabajo en equipo</strong><span>Procesos construidos desde las necesidades de cada persona.</span></div>
-            <div><strong>Enfoque funcional</strong><span>Movimiento, ejercicio terapéutico y educación.</span></div>
+            <div><strong>Jessica</strong><span>Dirección y valoraciones</span></div>
+            <div><strong>Natalia</strong><span>Readaptación, recuperación muscular y bienestar</span></div>
+            <div><strong>Michelle</strong><span>Atención, agenda y acompañamiento</span></div>
           </div>
         </div>
       </div>
@@ -4167,7 +4215,7 @@
             <h3>Entrenamiento Funcional</h3>
             <p>El programa se ofrece en las mañanas, de lunes a viernes, de 5:00 a. m. a 9:00 a. m., según disponibilidad. Incluye grupos reducidos, acompañamiento profesional y tres días de cortesía para conocer el servicio.</p>
             <span class="service-price">3 días por semana · $185.000 mensuales<br>5 días por semana · $240.000 mensuales</span>
-            <a href="https://wa.me/573136467945?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20Entrenamiento%20Funcional%20en%20Cuid%C3%A1ndote%20Fisioterapia." target="_blank" rel="noopener" class="btn-outline">Consultar disponibilidad</a>
+            <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20recibir%20informaci%C3%B3n%20sobre%20Entrenamiento%20Funcional." target="_blank" rel="noopener" class="btn-outline">Consultar disponibilidad</a>
           </div>
         </div>
 
@@ -4233,7 +4281,7 @@
             <div><dt>Para dos</dt><dd>$160.000</dd></div>
           </dl>
           <p class="experience-description">Una experiencia de relajación localizada para desconectarte de la rutina y disfrutar un momento de calma. Incluye masaje relajante de espalda, cuello, hombros, brazos y manos, acompañado de aromaterapia y música relajante.</p>
-          <a href="https://wa.me/573136467945?text=Hola%2C%20quiero%20reservar%20Pausa%20Cuid%C3%A1ndote.%20%C2%BFMe%20pueden%20compartir%20los%20horarios%20disponibles%3F" target="_blank" rel="noopener" class="btn-solid" aria-label="Reservar Pausa Cuidándote por WhatsApp">Reservar Pausa Cuidándote</a>
+          <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20reservar%20Pausa%20Cuid%C3%A1ndote.%20%C2%BFMe%20pueden%20compartir%20los%20horarios%20disponibles%3F" target="_blank" rel="noopener" class="btn-solid" aria-label="Reservar Pausa Cuidándote por WhatsApp">Reservar Pausa Cuidándote</a>
         </article>
         <article class="experience-card featured fade-up">
           <div class="eyebrow">Ritual Cuidándote</div>
@@ -4244,7 +4292,7 @@
             <div><dt>Para dos</dt><dd>$230.000</dd></div>
           </dl>
           <p class="experience-description">Una experiencia de bienestar que combina baño de pies tibio, masaje exfoliante de pies, masaje corporal relajante, masaje cráneo-facial y aromaterapia. Diseñada para desconectarte de la rutina, relajar el cuerpo y disfrutar un momento especial de cuidado.</p>
-          <a href="https://wa.me/573136467945?text=Hola%2C%20quiero%20reservar%20una%20experiencia%20Ritual%20Cuid%C3%A1ndote.%20%C2%BFMe%20pueden%20compartir%20los%20horarios%20disponibles%3F%20%F0%9F%A9%B5" target="_blank" rel="noopener" class="btn-solid" aria-label="Reservar Ritual Cuidándote por WhatsApp">Reservar Ritual Cuidándote</a>
+          <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20reservar%20una%20experiencia%20Ritual%20Cuid%C3%A1ndote.%20%C2%BFMe%20pueden%20compartir%20los%20horarios%20disponibles%3F%20%F0%9F%A9%B5" target="_blank" rel="noopener" class="btn-solid" aria-label="Reservar Ritual Cuidándote por WhatsApp">Reservar Ritual Cuidándote</a>
         </article>
         <article class="experience-card premium fade-up">
           <div class="eyebrow">Experiencia premium</div>
@@ -4255,7 +4303,7 @@
             <div><dt>Para dos</dt><dd>$320.000</dd></div>
           </dl>
           <p class="experience-description">Nuestra experiencia más completa de relajación y bienestar. Incluye ritual de pies con exfoliación, masaje corporal con aceite tibio, piedras volcánicas calientes, manta térmica, masaje cráneo-facial, botas de compresión según valoración y toalla facial caliente. Finaliza con bebida aromática, snack y un detalle especial Cuidándote.</p>
-          <a href="https://wa.me/573136467945?text=Hola%2C%20quiero%20reservar%20Cuid%C3%A1ndote%20Profundo%20Premium.%20%C2%BFMe%20pueden%20compartir%20los%20horarios%20disponibles%3F" target="_blank" rel="noopener" class="btn-solid" aria-label="Reservar Cuidándote Profundo Premium por WhatsApp">Reservar Cuidándote Profundo Premium</a>
+          <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20reservar%20Cuid%C3%A1ndote%20Profundo%20Premium.%20%C2%BFMe%20pueden%20compartir%20los%20horarios%20disponibles%3F" target="_blank" rel="noopener" class="btn-solid" aria-label="Reservar Cuidándote Profundo Premium por WhatsApp">Reservar Cuidándote Profundo Premium</a>
         </article>
       </div>
 
@@ -4290,7 +4338,7 @@
           <div class="ritual-promo-price"><span>Individual</span><strong>$100.000</strong><del>$125.000</del></div>
           <div class="ritual-promo-price"><span>Para dos</span><strong>$175.000</strong><del>$230.000</del></div>
         </div>
-        <a href="https://wa.me/573136467945?text=Hola%2C%20estoy%20interesado%2Fa%20en%20la%20tarifa%20promocional%20Noches%20para%20desconectarte%20de%20Ritual%20Cuid%C3%A1ndote.%20%C2%BFMe%20pueden%20compartir%20los%20horarios%20promocionales%20disponibles%3F" target="_blank" rel="noopener" class="btn-solid" aria-label="Reservar por WhatsApp la tarifa promocional Noches para desconectarte de Ritual Cuidándote">Quiero reservar mi Ritual</a>
+        <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20estoy%20interesado%2Fa%20en%20la%20tarifa%20promocional%20Noches%20para%20desconectarte%20de%20Ritual%20Cuid%C3%A1ndote.%20%C2%BFMe%20pueden%20compartir%20los%20horarios%20promocionales%20disponibles%3F" target="_blank" rel="noopener" class="btn-solid" aria-label="Reservar por WhatsApp la tarifa promocional Noches para desconectarte de Ritual Cuidándote">Quiero reservar mi Ritual</a>
         <p class="ritual-promo-terms">Válida martes y jueves a las 6:00 y 7:00 p. m.; no es permanente ni acumulable con otras promociones.</p>
       </aside>
 
@@ -4306,7 +4354,7 @@
         </ul>
       </div>
       <div class="experience-actions fade-up">
-        <a href="https://wa.me/573136467945?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20las%20experiencias%20de%20bienestar%20de%20Cuid%C3%A1ndote%20Fisioterapia." target="_blank" rel="noopener" class="btn-solid">Recibir información por WhatsApp</a>
+        <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20recibir%20informaci%C3%B3n%20sobre%20las%20experiencias%20de%20bienestar." target="_blank" rel="noopener" class="btn-solid">Recibir información por WhatsApp</a>
       </div>
       <p class="experience-note fade-up"><strong>Información importante:</strong> la duración corresponde al tiempo total de la experiencia. Se requiere reserva y pago anticipado. La cita puede reprogramarse una vez avisando con mínimo 12 horas de anticipación. Antes de comenzar realizamos una breve verificación de preferencias, sensibilidad a aromas y condiciones a tener en cuenta. La presión firme se mantiene dentro de un enfoque relajante; estas experiencias no corresponden a descarga muscular ni incluyen técnicas descontracturantes.</p>
       <p class="experience-note fade-up"><strong>Regálate una pausa:</strong> no siempre necesitas hacer más. A veces necesitas detenerte, respirar y permitirte recibir.</p>
@@ -4479,7 +4527,7 @@
 
       <p class="plan-note fade-up">📍 En sitio &nbsp;·&nbsp; 🏠 Domicilio sujeto a disponibilidad &nbsp;·&nbsp; * Condina, Cerritos y alrededores tienen recargo adicional por desplazamiento</p>
       <div style="text-align:center;margin-top:36px" class="fade-up">
-          <a href="https://wa.me/573136467945" target="_blank" rel="noopener" class="btn-solid">Escríbenos para reservar un plan</a>
+          <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20los%20planes%20en%20su%20pagina%20web%20y%20quiero%20informacion" target="_blank" rel="noopener" class="btn-solid">Escríbenos para reservar un plan</a>
       </div>
     </div>
   </section>
@@ -4615,7 +4663,7 @@
           <div class="faq-a"><div class="faq-a-inner">
             Estamos en la Carrera 19A, Avenida Santa Mónica #17-24, Local 101, barrio Santa Mónica, Dosquebradas. Si necesitas orientación para llegar, escríbenos:
             <br>
-            <a href="https://wa.me/573136467945" target="_blank" rel="noopener" class="faq-wa-btn">
+            <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20tengo%20una%20pregunta" target="_blank" rel="noopener" class="faq-wa-btn">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.658 1.438 5.168L2 22l4.978-1.301A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2z"/></svg>
               Consultar ubicación por WhatsApp
             </a>
@@ -4872,7 +4920,7 @@
           </div>
           <h4><a href="tel:+573136467945" style="color:inherit;text-decoration:none">+57 313 646 7945</a></h4>
           <div class="divider"></div>
-          <p><a href="https://wa.me/573136467945" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+          <p><a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20comunicarme%20con%20ustedes" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
         </div>
         <div class="contact-card fade-up">
           <div class="contact-icon">
@@ -4884,7 +4932,7 @@
         </div>
       </div>
       <div class="contact-cta-wrap fade-up">
-        <a href="https://wa.me/573136467945" target="_blank" rel="noopener" class="btn-large">
+        <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20comunicarme%20con%20ustedes" target="_blank" rel="noopener" class="btn-large">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           Agendar en línea
         </a>
@@ -4937,13 +4985,13 @@
       <div class="footer-info">
         <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Cuid%C3%A1ndote%20Fisioterapia%2C%20Cra.%2019A%2C%20Av.%20Sta.%20M%C3%B3nica%20%2317-24%2C%20Dosquebradas%2C%20Risaralda&amp;destination_place_id=ChIJVwU1iJ15sCARAQ_jFCdVsXI" target="_blank" rel="noopener">Cra. 19A, Av. Sta. Mónica #17-24, Dosquebradas, Risaralda, Colombia</a></p>
         <p><a href="https://cuidandotefisioterapia.com/" target="_blank" rel="noopener">cuidandotefisioterapia.com</a></p>
-        <p><a href="https://wa.me/573136467945" target="_blank" rel="noopener">WhatsApp: +57 313 646 7945</a></p>
+        <p><a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20escribirles" target="_blank" rel="noopener">WhatsApp: +57 313 646 7945</a></p>
       </div>
       <nav class="footer-links" aria-label="Enlaces de pie de página">
         <a href="#servicios">Servicios</a>
         <a href="#agenda">Agendar cita</a>
         <a href="https://www.instagram.com/cuidandotefisioterapia/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://wa.me/573136467945" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20escribirles" target="_blank" rel="noopener">WhatsApp</a>
       </nav>
     </div>
   </footer>
@@ -5268,7 +5316,7 @@
       }
       if (__available === 0) {
         __msg.className = 'bk-avail-msg none';
-        __msg.innerHTML = 'No hay horarios disponibles para esta fecha. ¿Quieres que te avisemos si se libera un cupo? <a href="https://wa.me/573136467945?text=Hola%20Jessica%2C%20quisiera%20quedar%20en%20lista%20de%20espera%20para%20el%20' + encodeURIComponent(bk.date) + '" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;text-decoration:underline">Apúntate a la lista de espera</a>';
+        __msg.innerHTML = 'No hay horarios disponibles para esta fecha. ¿Quieres que te avisemos si se libera un cupo? <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quisiera%20quedar%20en%20lista%20de%20espera%20para%20el%20' + encodeURIComponent(bk.date) + '" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;text-decoration:underline">Apúntate a la lista de espera</a>';
       } else {
         __msg.className = 'bk-avail-msg ok';
         __msg.textContent = __available + ' horario' + (__available > 1 ? 's' : '') + ' disponible' + (__available > 1 ? 's' : '') + ' para este servicio. Cada opción ya respeta la duración completa.';
@@ -5290,7 +5338,7 @@
       const msg = document.getElementById('bkAvailMsg');
       if (available === 0) {
         msg.className = 'bk-avail-msg none';
-        msg.innerHTML = 'No hay horarios disponibles para esta fecha. ¿Quieres que te avisemos si se libera un cupo? <a href="https://wa.me/573136467945?text=Hola%20Jessica%2C%20quisiera%20quedar%20en%20lista%20de%20espera%20para%20el%20' + encodeURIComponent(bk.date) + '" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;text-decoration:underline">Apúntate a la lista de espera</a>';
+        msg.innerHTML = 'No hay horarios disponibles para esta fecha. ¿Quieres que te avisemos si se libera un cupo? <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quisiera%20quedar%20en%20lista%20de%20espera%20para%20el%20' + encodeURIComponent(bk.date) + '" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;text-decoration:underline">Apúntate a la lista de espera</a>';
         msg.style.display = 'block';
       } else if (available < total) {
         msg.className = 'bk-avail-msg ok';
@@ -5761,7 +5809,7 @@
 
   <!-- WhatsApp flotante -->
   <div class="wa-float">
-    <a href="https://wa.me/573136467945?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Cuid%C3%A1ndote%20Fisioterapia." target="_blank" rel="noopener" class="wa-float-btn" aria-label="Agenda por WhatsApp con Cuidándote Fisioterapia">
+    <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20informacion" target="_blank" rel="noopener" class="wa-float-btn" aria-label="Agenda por WhatsApp con Cuidándote Fisioterapia">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.658 1.438 5.168L2 22l4.978-1.301A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2z"/></svg>
       <span>Agenda por WhatsApp</span>
     </a>
