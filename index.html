@@ -3954,6 +3954,18 @@
   .trial-note { margin:0 0 10px!important; font-size:.88rem!important; color:#1E4F49!important; font-weight:600; }
   .trial-btn { margin-top:12px; }
   @media (max-width:820px) { .biz-grid { grid-template-columns:1fr; } .biz-band { padding:52px 0; } .biz-actions a { width:100%; justify-content:center; text-align:center; } }
+  /* Página más corta: final compacto */
+  #contacto { padding:56px 0 48px!important; }
+  #contacto .contact-header { margin-bottom:26px!important; }
+  #contacto .contact-cards { gap:16px!important; }
+  #contacto .contact-card { padding:22px 20px!important; }
+  #contacto .contact-cta-wrap { margin-top:22px!important; }
+  #contacto .ig-cta { display:none!important; }
+  #pasaporte { padding:44px 0!important; }
+  #pasaporte .pasaporte-inner { padding:30px 24px!important; }
+  #pasaporte .pasaporte-subtitle { margin-bottom:16px!important; }
+  #pasaporte .pasaporte-chips { margin-bottom:18px!important; }
+  #agenda { scroll-margin-top:90px; }
 </style>
 
 <!-- Meta Pixel -->
@@ -4318,6 +4330,183 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20una%20propuesta%20para%20mi%20empresa" target="_blank" rel="noopener" class="btn-solid" aria-label="Pedir una propuesta para empresa por WhatsApp">Quiero una propuesta para mi empresa</a>
         <a href="https://wa.me/573136467945?text=Hola%2C%20vi%20su%20pagina%20web%20y%20quiero%20un%20convenio%20para%20mi%20gimnasio" target="_blank" rel="noopener" class="btn-outline" aria-label="Pedir un convenio para gimnasio por WhatsApp">Quiero un convenio para mi gimnasio</a>
       </div>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="booking" id="agenda">
+    <div class="container">
+      <div class="booking-header fade-up">
+        <div class="section-tag">Agenda tu cita</div>
+        <h2><em>Agenda</em> tu valoración o sesión</h2>
+        <p class="booking-subtitle">Selecciona el servicio, la modalidad y el horario que necesitas. Tu espacio se reserva temporalmente y se confirma después de verificar el pago anticipado.</p>
+      </div>
+
+      <div class="bk-shell fade-up">
+
+        <!-- Progress indicator -->
+        <div class="bk-progress" id="bkProgress">
+          <div class="bk-prog-step active" id="prog1">
+            <div class="bk-prog-dot">01</div>
+            <span class="bk-prog-label">Servicio</span>
+          </div>
+          <div class="bk-prog-step" id="prog2">
+            <div class="bk-prog-dot">02</div>
+            <span class="bk-prog-label">Fecha y hora</span>
+          </div>
+          <div class="bk-prog-step" id="prog3">
+            <div class="bk-prog-dot">03</div>
+            <span class="bk-prog-label">Tus datos</span>
+          </div>
+        </div>
+
+        <!-- Steps -->
+        <div class="bk-steps">
+
+          <!-- STEP 1: Seleccionar servicio -->
+          <div class="bk-step active" id="step1">
+            <div class="bk-service-grid">
+              <div class="bk-svc" data-service="Descarga Muscular — Cuello y Espalda" data-price-santa="$75.000" data-price-d="$90.000" data-duration="60" data-venues="santa,domicilio" onclick="selectService(this)">
+                <span class="bk-svc-name">Descarga Muscular<br>Cuello y Espalda</span>
+                <span class="bk-svc-price">Santa Mónica $75.000 · Domicilio $90.000</span>
+              </div>
+              <div class="bk-svc" data-service="Descarga Muscular — Piernas" data-price-santa="$75.000" data-price-d="$90.000" data-duration="60" data-venues="santa,domicilio" onclick="selectService(this)">
+                <span class="bk-svc-name">Descarga Muscular<br>Piernas</span>
+                <span class="bk-svc-price">Santa Mónica $75.000 · Domicilio $90.000</span>
+              </div>
+              <div class="bk-svc" data-service="Descarga Muscular Completa" data-price-santa="$110.000" data-price-d="$125.000" data-duration="90" data-venues="santa,domicilio" onclick="selectService(this)">
+                <span class="bk-svc-name">Descarga Muscular<br>Completa</span>
+                <span class="bk-svc-price">Santa Mónica $110.000 · Domicilio $125.000</span>
+              </div>
+              <div class="bk-svc" data-service="Valoración Funcional" data-price-santa="$80.000" data-price-d="$95.000" data-duration="60" data-venues="santa,domicilio" onclick="selectService(this)">
+                <span class="bk-svc-name">Valoración fisioterapéutica inicial</span>
+                <span class="bk-svc-price">Santa Mónica $80.000 · Domicilio $95.000</span>
+              </div>
+              <div class="bk-svc" data-service="Readaptación Funcional" data-price-santa="$70.000" data-price-d="$85.000" data-duration="60" data-venues="santa,domicilio" onclick="selectService(this)">
+                <span class="bk-svc-name">Rehabilitación y readaptación funcional</span>
+                <span class="bk-svc-price">Santa Mónica $70.000 · Domicilio $85.000</span>
+              </div>
+            </div>
+            <div class="bk-actions">
+              <button class="bk-btn-next" id="btnStep1" onclick="goStep(2)" disabled>
+                Continuar
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Fecha, hora y modalidad -->
+          <div class="bk-step" id="step2">
+            <label class="bk-field-label">Sede o modalidad *</label>
+            <div class="bk-modality">
+              <button class="bk-mod-btn active" id="modSanta" type="button" onclick="selectModality('Sede Santa Mónica')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Santa Mónica
+              </button>
+              <button class="bk-mod-btn" id="modD" type="button" onclick="selectModality('Domicilio')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                A domicilio
+              </button>
+            </div>
+            <p id="venueHelp" style="font-size:0.78rem; color:var(--text-muted); font-style:italic; margin-bottom:20px;">Sede: Carrera 19A, Avenida Santa Mónica #17-24, Local 101, Dosquebradas. Domicilio: algunos sectores tienen recargo por desplazamiento.</p>
+            <div class="bk-date-row">
+              <div>
+                <label class="bk-field-label" for="bkDate">Fecha</label>
+                <input type="date" id="bkDate" class="bk-input" onchange="checkStep2()">
+              </div>
+              <div>
+                <label class="bk-field-label">Hora</label>
+                <div id="bkAvailMsg" class="bk-avail-msg"></div>
+                <div class="bk-time-grid" id="timeGrid">
+                  <p style="color:var(--text-muted);font-size:.85rem;grid-column:1/-1;margin:0">Selecciona primero una fecha para ver los horarios disponibles.</p>
+                </div>
+              </div>
+            </div>
+            <div class="bk-actions">
+              <button class="bk-btn-back" onclick="goStep(1)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Volver
+              </button>
+              <button class="bk-btn-next" id="btnStep2" onclick="checkAndContinue()" disabled>
+                Continuar
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Datos personales -->
+          <div class="bk-step" id="step3">
+            <div class="bk-summary" id="bkSummary"></div>
+            <div class="bk-fields">
+              <div class="bk-fields-row">
+                <div>
+                  <label class="bk-field-label" for="bkName">Nombre completo *</label>
+                  <input type="text" id="bkName" class="bk-input" placeholder="Tu nombre" oninput="checkStep3()">
+                </div>
+                <div>
+                  <label class="bk-field-label" for="bkPhone">Teléfono / WhatsApp *</label>
+                  <input type="tel" id="bkPhone" class="bk-input" placeholder="+57 300 000 0000" oninput="checkStep3()">
+                </div>
+              </div>
+              <div>
+                <label class="bk-field-label" for="bkEmail">Email <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></label>
+                <input type="email" id="bkEmail" class="bk-input" placeholder="tucorreo@email.com" oninput="checkStep3()">
+              </div>
+              <div id="addressWrap" style="display:none">
+                <label class="bk-field-label" for="bkAddress">Dirección (domicilio) *</label>
+                <input type="text" id="bkAddress" class="bk-input" placeholder="Barrio, dirección y referencias para la atención a domicilio" oninput="checkStep3()">
+              </div>
+              <div>
+                <label class="bk-field-label" for="bkNotes">Cuéntanos brevemente el motivo de tu cita <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></label>
+                <input type="text" id="bkNotes" class="bk-input" placeholder="Ej: tensión en cuello, fatiga muscular, molestias al entrenar...">
+              </div>
+              <div>
+                <label class="bk-field-label" for="bkParaQuien">¿La sesión es para otra persona? <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></label>
+                <input type="text" id="bkParaQuien" class="bk-input" placeholder="Ej: mi esposo, mi mamá, mi hijo... (dejar en blanco si es para ti)">
+              </div>
+            </div>
+            <div id="bkPaymentPreview"></div>
+            <label class="bk-payment-accept" for="bkPaymentAccept">
+              <input type="checkbox" id="bkPaymentAccept" onchange="checkStep3()">
+              <span>Entiendo que la cita se confirma únicamente con pago anticipado y que debo enviar el comprobante para que sea autorizado por administración.</span>
+            </label>
+          <div class="bk-error-msg" id="bkError">No pudimos completar tu reserva. Escríbenos por <a href="https://wa.me/573136467945" style="color:var(--primary)">WhatsApp</a> y te ayudaremos.</div>
+            <div class="bk-actions">
+              <button class="bk-btn-back" onclick="goStep(2)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Volver
+              </button>
+              <button class="bk-btn-next" id="btnStep3" onclick="submitBooking()" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Confirmar reserva
+              </button>
+            </div>
+          </div>
+
+          <!-- Enviando... -->
+          <div class="bk-sending" id="bkSending">
+            <div class="bk-spinner"></div>
+            <p>Registrando tu cita en el calendario...</p>
+          </div>
+
+          <!-- Éxito -->
+          <div class="bk-success" id="bkSuccess">
+            <div class="bk-success-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7EDDD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>Reserva temporal creada</h3>
+            <p>Tu horario está separado durante 60 minutos. Para confirmar la cita, realiza el pago y envía el comprobante por WhatsApp. La cita quedará confirmada cuando administración verifique el pago.</p>
+            <div class="bk-success-details" id="bkSuccessDetails"></div>
+            <a id="bkSuccessProofBtn" href="https://wa.me/573136467945" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#000;font-weight:600;font-size:0.85rem;padding:11px 22px;border-radius:100px;text-decoration:none;transition:.25s ease;margin-top:4px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.658 1.438 5.168L2 22l4.978-1.301A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2z"/></svg>
+              Enviar comprobante por WhatsApp
+            </a>
+            <button class="bk-btn-reset" onclick="resetBooking()">Hacer otra reserva</button>
+          </div>
+
+        </div><!-- /bk-steps -->
+      </div><!-- /bk-shell -->
+      <p class="booking-note">Sede física única en Santa Mónica, Dosquebradas · Atención domiciliaria en Pereira y Dosquebradas, según disponibilidad</p>
     </div>
   </section>
 
@@ -4798,183 +4987,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         </div>
 
       </div>
-    </div>
-  </section>
-
-  <!-- AGENDA -->
-  <section class="booking" id="agenda">
-    <div class="container">
-      <div class="booking-header fade-up">
-        <div class="section-tag">Agenda tu cita</div>
-        <h2><em>Agenda</em> tu valoración o sesión</h2>
-        <p class="booking-subtitle">Selecciona el servicio, la modalidad y el horario que necesitas. Tu espacio se reserva temporalmente y se confirma después de verificar el pago anticipado.</p>
-      </div>
-
-      <div class="bk-shell fade-up">
-
-        <!-- Progress indicator -->
-        <div class="bk-progress" id="bkProgress">
-          <div class="bk-prog-step active" id="prog1">
-            <div class="bk-prog-dot">01</div>
-            <span class="bk-prog-label">Servicio</span>
-          </div>
-          <div class="bk-prog-step" id="prog2">
-            <div class="bk-prog-dot">02</div>
-            <span class="bk-prog-label">Fecha y hora</span>
-          </div>
-          <div class="bk-prog-step" id="prog3">
-            <div class="bk-prog-dot">03</div>
-            <span class="bk-prog-label">Tus datos</span>
-          </div>
-        </div>
-
-        <!-- Steps -->
-        <div class="bk-steps">
-
-          <!-- STEP 1: Seleccionar servicio -->
-          <div class="bk-step active" id="step1">
-            <div class="bk-service-grid">
-              <div class="bk-svc" data-service="Descarga Muscular — Cuello y Espalda" data-price-santa="$75.000" data-price-d="$90.000" data-duration="60" data-venues="santa,domicilio" onclick="selectService(this)">
-                <span class="bk-svc-name">Descarga Muscular<br>Cuello y Espalda</span>
-                <span class="bk-svc-price">Santa Mónica $75.000 · Domicilio $90.000</span>
-              </div>
-              <div class="bk-svc" data-service="Descarga Muscular — Piernas" data-price-santa="$75.000" data-price-d="$90.000" data-duration="60" data-venues="santa,domicilio" onclick="selectService(this)">
-                <span class="bk-svc-name">Descarga Muscular<br>Piernas</span>
-                <span class="bk-svc-price">Santa Mónica $75.000 · Domicilio $90.000</span>
-              </div>
-              <div class="bk-svc" data-service="Descarga Muscular Completa" data-price-santa="$110.000" data-price-d="$125.000" data-duration="90" data-venues="santa,domicilio" onclick="selectService(this)">
-                <span class="bk-svc-name">Descarga Muscular<br>Completa</span>
-                <span class="bk-svc-price">Santa Mónica $110.000 · Domicilio $125.000</span>
-              </div>
-              <div class="bk-svc" data-service="Valoración Funcional" data-price-santa="$80.000" data-price-d="$95.000" data-duration="60" data-venues="santa,domicilio" onclick="selectService(this)">
-                <span class="bk-svc-name">Valoración fisioterapéutica inicial</span>
-                <span class="bk-svc-price">Santa Mónica $80.000 · Domicilio $95.000</span>
-              </div>
-              <div class="bk-svc" data-service="Readaptación Funcional" data-price-santa="$70.000" data-price-d="$85.000" data-duration="60" data-venues="santa,domicilio" onclick="selectService(this)">
-                <span class="bk-svc-name">Rehabilitación y readaptación funcional</span>
-                <span class="bk-svc-price">Santa Mónica $70.000 · Domicilio $85.000</span>
-              </div>
-            </div>
-            <div class="bk-actions">
-              <button class="bk-btn-next" id="btnStep1" onclick="goStep(2)" disabled>
-                Continuar
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- STEP 2: Fecha, hora y modalidad -->
-          <div class="bk-step" id="step2">
-            <label class="bk-field-label">Sede o modalidad *</label>
-            <div class="bk-modality">
-              <button class="bk-mod-btn active" id="modSanta" type="button" onclick="selectModality('Sede Santa Mónica')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                Santa Mónica
-              </button>
-              <button class="bk-mod-btn" id="modD" type="button" onclick="selectModality('Domicilio')">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                A domicilio
-              </button>
-            </div>
-            <p id="venueHelp" style="font-size:0.78rem; color:var(--text-muted); font-style:italic; margin-bottom:20px;">Sede: Carrera 19A, Avenida Santa Mónica #17-24, Local 101, Dosquebradas. Domicilio: algunos sectores tienen recargo por desplazamiento.</p>
-            <div class="bk-date-row">
-              <div>
-                <label class="bk-field-label" for="bkDate">Fecha</label>
-                <input type="date" id="bkDate" class="bk-input" onchange="checkStep2()">
-              </div>
-              <div>
-                <label class="bk-field-label">Hora</label>
-                <div id="bkAvailMsg" class="bk-avail-msg"></div>
-                <div class="bk-time-grid" id="timeGrid">
-                  <p style="color:var(--text-muted);font-size:.85rem;grid-column:1/-1;margin:0">Selecciona primero una fecha para ver los horarios disponibles.</p>
-                </div>
-              </div>
-            </div>
-            <div class="bk-actions">
-              <button class="bk-btn-back" onclick="goStep(1)">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                Volver
-              </button>
-              <button class="bk-btn-next" id="btnStep2" onclick="checkAndContinue()" disabled>
-                Continuar
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- STEP 3: Datos personales -->
-          <div class="bk-step" id="step3">
-            <div class="bk-summary" id="bkSummary"></div>
-            <div class="bk-fields">
-              <div class="bk-fields-row">
-                <div>
-                  <label class="bk-field-label" for="bkName">Nombre completo *</label>
-                  <input type="text" id="bkName" class="bk-input" placeholder="Tu nombre" oninput="checkStep3()">
-                </div>
-                <div>
-                  <label class="bk-field-label" for="bkPhone">Teléfono / WhatsApp *</label>
-                  <input type="tel" id="bkPhone" class="bk-input" placeholder="+57 300 000 0000" oninput="checkStep3()">
-                </div>
-              </div>
-              <div>
-                <label class="bk-field-label" for="bkEmail">Email <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></label>
-                <input type="email" id="bkEmail" class="bk-input" placeholder="tucorreo@email.com" oninput="checkStep3()">
-              </div>
-              <div id="addressWrap" style="display:none">
-                <label class="bk-field-label" for="bkAddress">Dirección (domicilio) *</label>
-                <input type="text" id="bkAddress" class="bk-input" placeholder="Barrio, dirección y referencias para la atención a domicilio" oninput="checkStep3()">
-              </div>
-              <div>
-                <label class="bk-field-label" for="bkNotes">Cuéntanos brevemente el motivo de tu cita <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></label>
-                <input type="text" id="bkNotes" class="bk-input" placeholder="Ej: tensión en cuello, fatiga muscular, molestias al entrenar...">
-              </div>
-              <div>
-                <label class="bk-field-label" for="bkParaQuien">¿La sesión es para otra persona? <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></label>
-                <input type="text" id="bkParaQuien" class="bk-input" placeholder="Ej: mi esposo, mi mamá, mi hijo... (dejar en blanco si es para ti)">
-              </div>
-            </div>
-            <div id="bkPaymentPreview"></div>
-            <label class="bk-payment-accept" for="bkPaymentAccept">
-              <input type="checkbox" id="bkPaymentAccept" onchange="checkStep3()">
-              <span>Entiendo que la cita se confirma únicamente con pago anticipado y que debo enviar el comprobante para que sea autorizado por administración.</span>
-            </label>
-          <div class="bk-error-msg" id="bkError">No pudimos completar tu reserva. Escríbenos por <a href="https://wa.me/573136467945" style="color:var(--primary)">WhatsApp</a> y te ayudaremos.</div>
-            <div class="bk-actions">
-              <button class="bk-btn-back" onclick="goStep(2)">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                Volver
-              </button>
-              <button class="bk-btn-next" id="btnStep3" onclick="submitBooking()" disabled>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                Confirmar reserva
-              </button>
-            </div>
-          </div>
-
-          <!-- Enviando... -->
-          <div class="bk-sending" id="bkSending">
-            <div class="bk-spinner"></div>
-            <p>Registrando tu cita en el calendario...</p>
-          </div>
-
-          <!-- Éxito -->
-          <div class="bk-success" id="bkSuccess">
-            <div class="bk-success-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7EDDD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <h3>Reserva temporal creada</h3>
-            <p>Tu horario está separado durante 60 minutos. Para confirmar la cita, realiza el pago y envía el comprobante por WhatsApp. La cita quedará confirmada cuando administración verifique el pago.</p>
-            <div class="bk-success-details" id="bkSuccessDetails"></div>
-            <a id="bkSuccessProofBtn" href="https://wa.me/573136467945" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#000;font-weight:600;font-size:0.85rem;padding:11px 22px;border-radius:100px;text-decoration:none;transition:.25s ease;margin-top:4px;">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.89.525 3.658 1.438 5.168L2 22l4.978-1.301A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2z"/></svg>
-              Enviar comprobante por WhatsApp
-            </a>
-            <button class="bk-btn-reset" onclick="resetBooking()">Hacer otra reserva</button>
-          </div>
-
-        </div><!-- /bk-steps -->
-      </div><!-- /bk-shell -->
-      <p class="booking-note">Sede física única en Santa Mónica, Dosquebradas · Atención domiciliaria en Pereira y Dosquebradas, según disponibilidad</p>
     </div>
   </section>
 
