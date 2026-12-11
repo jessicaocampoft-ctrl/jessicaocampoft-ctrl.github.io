@@ -3956,14 +3956,15 @@
   @media (max-width:820px) { .biz-grid { grid-template-columns:1fr; } .biz-band { padding:52px 0; } .biz-actions a { width:100%; justify-content:center; text-align:center; } }
 </style>
 
-<!-- Meta Pixel: INACTIVO. Para activarlo, reemplazar PIXEL_ID_AQUI por el ID del píxel (2 veces) y quitar los comentarios de este bloque.
+<!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','PIXEL_ID_AQUI');
+fbq('init','3004949129665921');
 fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"],a[href*="whatsapp"]');if(a&&window.fbq){fbq('track','Contact',{content_name:(a.textContent||'').trim().slice(0,60)});}},true);
 </script>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=PIXEL_ID_AQUI&ev=PageView&noscript=1"></noscript>
-Fin Meta Pixel -->
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=3004949129665921&ev=PageView&noscript=1"></noscript>
+<!-- Fin Meta Pixel -->
 </head>
 <body>
 
